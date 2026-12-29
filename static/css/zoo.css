@@ -251,3 +251,5 @@ html[data-font="plain"] body { font-family: 'Noto Sans TC', 'PingFang TC', 'Micr
 }
 .font-toggle:hover, .font-toggle:focus-visible { background: var(--hl); }
 .font-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+ruby rt { font-size: 0.6em; }
