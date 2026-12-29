@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-TW" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{ if .Params.hidden }}<meta name="robots" content="noindex">{{ end }}
+<script>
+/* 先讀取上次選的日夜，避免畫面先白後黑閃一下 */
+(function () {
+  try {
+    var m = localStorage.getItem('zoo-mode');
+    document.documentElement.setAttribute('data-mode', m === 'night' ? 'night' : 'day');
+    if (localStorage.getItem('zoo-font') === 'plain') document.documentElement.setAttribute('data-font', 'plain');
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ "css/zoo.css" | relURL }}">
+</head>
+<body{{ if .Params.hidden }} data-pagefind-ignore{{ end }}>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <a class="brand" href="{{ "" | relURL }}">YangBearZoo</a>
+  <button type="button" class="font-toggle" aria-pressed="false">字體：像素</button>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="site-footer">
+  <p>© YangBearZoo</p>
+</footer>
+<script>
+/* 像素字體 / 一般字體 切換 */
+(function () {
+  var btn = document.querySelector('.font-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  function paint() {
+    var plain = root.getAttribute('data-font') === 'plain';
+    btn.setAttribute('aria-pressed', plain ? 'true' : 'false');
+    btn.textContent = plain ? '字體：一般' : '字體：像素';
+  }
+  btn.addEventListener('click', function () {
+    var plain = root.getAttribute('data-font') !== 'plain';
+    if (plain) root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font');
+    try { localStorage.setItem('zoo-font', plain ? 'plain' : 'pixel'); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

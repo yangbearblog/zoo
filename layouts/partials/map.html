@@ -1,0 +1,49 @@
+{{- $d := hugo.Data.zoomap -}}
+{{- $W := float $d.size.w -}}
+{{- $H := float $d.size.h -}}
+<div class="map-wrap">
+  <div class="map-stage" data-zones="{{ $d.hide_zones | jsonify }}" data-w="{{ $d.size.w }}" data-h="{{ $d.size.h }}" role="group" aria-label="YangBearZoo 動物園地圖">
+    <img class="bg bg-day" src="{{ $d.backgrounds.day | relURL }}" alt="" width="{{ $d.size.w }}" height="{{ $d.size.h }}" draggable="false">
+    <img class="bg bg-night" src="{{ $d.backgrounds.night | relURL }}" alt="" width="{{ $d.size.w }}" height="{{ $d.size.h }}" draggable="false">
+
+    {{- range $d.lamps }}
+    <button class="lamp hit" type="button" aria-pressed="false" aria-label="夜晚模式（點路燈切換日夜）"
+      style="left:{{ printf "%.4f" (div (mul 100.0 (float .x)) $W) }}%;top:{{ printf "%.4f" (div (mul 100.0 (float .y)) $H) }}%;width:{{ printf "%.4f" (div (mul 100.0 (float .w)) $W) }}%;height:{{ printf "%.4f" (div (mul 100.0 (float .h)) $H) }}%">
+    </button>
+    {{- end }}
+
+    {{- range $d.items }}
+    {{- if .img }}
+    {{- $sw := float (index .size 0) -}}
+    {{- $sh := float (index .size 1) -}}
+    {{- $ax := float (index .at 0) -}}
+    {{- $ay := float (index .at 1) -}}
+    {{- $art := .art | default (slice 0 0 (index .size 0) (index .size 1)) -}}
+    {{- $a0 := float (index $art 0) -}}
+    {{- $a1 := float (index $art 1) -}}
+    {{- $a2 := float (index $art 2) -}}
+    {{- $a3 := float (index $art 3) -}}
+    {{- $show := .show | default "both" -}}
+    <div class="actor{{ if .link }} has-link{{ end }}{{ if eq $show "day" }} only-day{{ else if eq $show "night" }} only-night{{ end }}"
+      id="actor-{{ .id }}"
+      data-show="{{ $show }}"
+      data-x="{{ index .at 0 }}" data-y="{{ index .at 1 }}"
+      data-w="{{ index .size 0 }}" data-h="{{ index .size 1 }}"
+      data-ax="{{ div (add $a0 $a2) 2.0 }}" data-ay="{{ div (add $a1 $a3) 2.0 }}"
+      data-ab="{{ $a3 }}"
+      data-z="{{ int (add $ay $a3) }}"
+      data-art="{{ $a0 }},{{ $a1 }},{{ $a2 }},{{ $a3 }}"
+      {{- with .hide_in }} data-hide-in="{{ . }}"{{ end }}
+      {{- with .move }} data-move="{{ . | jsonify }}"{{ end }}
+      style="left:{{ printf "%.4f" (div (mul 100.0 $ax) $W) }}%;top:{{ printf "%.4f" (div (mul 100.0 $ay) $H) }}%;width:{{ printf "%.4f" (div (mul 100.0 $sw) $W) }}%;height:{{ printf "%.4f" (div (mul 100.0 $sh) $H) }}%;z-index:{{ int (add $ay $a3) }}">
+      <img class="sprite" src="{{ .img | relURL }}" alt="" width="{{ index .size 0 }}" height="{{ index .size 1 }}" draggable="false">
+      {{- if .link }}
+      <a class="hit" href="{{ if hasPrefix .link "http" }}{{ .link }}{{ else }}{{ .link | relURL }}{{ end }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}{{ if .external }}（前往外部網站）{{ end }}"
+        style="left:{{ printf "%.4f" (div (mul 100.0 $a0) $sw) }}%;top:{{ printf "%.4f" (div (mul 100.0 $a1) $sh) }}%;width:{{ printf "%.4f" (div (mul 100.0 (sub $a2 $a0)) $sw) }}%;height:{{ printf "%.4f" (div (mul 100.0 (sub $a3 $a1)) $sh) }}%">
+      </a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</div>

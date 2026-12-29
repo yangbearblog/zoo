@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="marquee" role="marquee" aria-label="{{ .Content | plainify | chomp }}">
+  <div class="marquee-track" aria-hidden="true">
+    {{ $t := .Content | plainify | chomp }}
+    <span>{{ $t }}</span>
+  </div>
+</section>
+
+{{ partial "map.html" . }}
+
+<div class="chars">
+  {{ partial "nav.html" . }}
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/zoo-map.js" | relURL }}" defer></script>
+{{ end }}

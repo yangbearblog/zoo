@@ -1,0 +1,31 @@
+{{ $sect := .sect }}
+{{ $cur := .cur }}
+{{ $posts := $sect.Pages.ByDate.Reverse }}
+<div class="blog">
+  <h1 class="blog-title">{{ $sect.Title }}</h1>
+  <div class="blog-body">
+    <nav class="blog-side" aria-label="文章列表">
+      <ul>
+        {{ range $posts }}
+        <li>
+          <a href="{{ .RelPermalink }}"{{ if and $cur (eq .RelPermalink $cur.RelPermalink) }} aria-current="page"{{ end }}>
+            <span class="t">{{ .Title }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          </a>
+        </li>
+        {{ else }}
+        <li class="empty">還沒有文章</li>
+        {{ end }}
+      </ul>
+    </nav>
+    <article class="blog-main">
+      {{ with $cur }}
+        <h2>{{ .Title }}</h2>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ .Content }}
+      {{ else }}
+        {{ $sect.Content }}
+      {{ end }}
+    </article>
+  </div>
+</div>

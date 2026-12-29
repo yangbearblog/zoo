@@ -1,0 +1,14 @@
+{{ $items := hugo.Data.zoomap.items }}
+{{ $ids := hugo.Data.zoomap.nav_order }}
+{{ $n := len $ids }}
+<nav class="hand-wrap" aria-label="角色與頁面">
+  <ul class="hand" style="--n:{{ $n }}">
+    {{ range $i, $id := $ids }}
+      {{ range $items }}
+        {{ if and (eq .id $id) .nav .link }}
+        <li style="--i:{{ $i }}"><a href="{{ if hasPrefix .link "http" }}{{ .link }}{{ else }}{{ .link | relURL }}{{ end }}"><span class="label">{{ .nav }}</span></a></li>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </ul>
+</nav>

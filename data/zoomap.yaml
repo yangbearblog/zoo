@@ -1,0 +1,220 @@
+# ============================================================
+#  YangBearZoo 首頁地圖設定
+#  所有座標都是「原始 480×360 地圖」上的像素位置，左上角是 (0, 0)。
+#
+#  每個角色／景物的欄位：
+#    id     程式用的名字（不能重複）
+#    name   滑鼠移上去時顯示的名字，也是讀螢幕軟體會念的名字
+#    nav    出現在地圖下方文字選單的字（不寫就不出現）
+#    img    圖片檔（放在 static/map/ 裡）
+#    size   圖片整張的寬、高
+#    at     圖片左上角放在地圖的哪裡 [x, y]
+#    art    圖片裡「真的有畫的範圍」[左, 上, 右, 下]，用來決定可點的範圍
+#    link   點下去去哪裡（相對網址，例如 director/）。不寫或留空就不能點。
+#    show   day 只在白天、night 只在夜晚、不寫就是日夜都有
+#    move   會走動的角色才需要，說明見下方各項
+#
+#  move 的種類：
+#    loop      沿著路線繞圈（水獺）。path 是路線上的點，最後會自動接回第一個點
+#    pingpong  沿著路線走到底就折返（大鯢、陸龜）。pause 是到底後停幾秒
+#    orbit     繞橢圓飛（夜晚的家燕）
+#  路線上的點，指的是「角色有畫的部分的中心」要走過的位置。
+#  speed 是每秒走幾個地圖像素。face: rotate 代表圖片會轉向前進方向（原圖是頭朝下）。
+# ============================================================
+size: {w: 480, h: 360}
+
+backgrounds:
+  day: map/zoomapdaybg.png
+  night: map/zoomapnightbg.png
+
+# 兩盞路燈，點哪一盞都會切換日夜（x, y, w, h）
+# 隱藏區：角色標了 hide_in: 區名（可以寫好幾個，用空格隔開），身體和這些區重疊夠多就會消失。
+# cover（0~1）＝ 重疊面積占「身體」或「隱藏區」兩者較小那個的幾成。數字越小越容易消失。
+hide_zones:
+  sign-bar:  {x: 275, y: 259, w: 108, h: 21, cover: 0.5}   # 招牌上方橫桿
+  sign-leg:  {x: 289, y: 280, w: 9,   h: 25, cover: 0.4}   # 招牌左邊柱子
+  bridge:    {x: 231, y: 182, w: 28,  h: 34, cover: 0.5}   # 橋
+
+# 地圖下方撲克牌的順序，由左到右（填角色的 id；牌上的字是該角色的 nav）
+nav_order: [compass, kuma-day, otter-1, tortoise, totem, swallow-day, whale]
+
+lamps:
+  - {x: 209, y: 237, w: 14, h: 63}
+  - {x: 406, y: 237, w: 14, h: 63}
+
+items:
+  # ---- 園長：大翅鯨 ----
+  - id: whale
+    name: 園長（大翅鯨）
+    nav: 大翅鯨的資料室
+    img: map/zatoukujira.gif
+    size: [72, 72]
+    at: [58, 39]
+    art: [3, 34, 64, 65]
+    link: zatoukujira/
+
+  # ---- 帥熊：白天是熊，夜晚是草雕，入口都是帥熊的後院 ----
+  - id: kuma-day
+    name: 帥熊的後院
+    nav: 神隱的帥熊後院
+    img: map/kumaday.gif
+    size: [72, 72]
+    at: [83, 209]
+    art: [15, 10, 58, 67]
+    link: kuma/
+    show: day
+
+  - id: kuma-night
+    name: 帥熊的後院（草雕）
+    img: map/kumanight.png
+    size: [72, 72]
+    at: [72, 206]
+    art: [15, 6, 57, 68]
+    link: kuma/
+    show: night
+
+  # 陪帥熊的鹿，只是裝飾，不能點。
+  # 最新的夜晚圖裡牠還在，所以日夜都顯示；想讓牠夜晚消失，加上一行 show: day
+  - id: yakkuru
+    img: map/yakkuru.gif
+    size: [72, 72]
+    at: [43, 194]
+    art: [24, 12, 47, 58]
+    show: day
+
+  # ---- 小貓熊：只是裝飾，目前閒置，沒有連結 ----
+  - id: red-panda
+    name: 小貓熊
+    img: map/lesserpanda.gif
+    size: [72, 72]
+    at: [341, 54]
+    art: [15, 7, 53, 52]
+
+  # ---- 遊客記者：兩隻水獺，各自沿著自己的步道繞圈 ----
+  - id: otter-1
+    name: 遊客記者（水獺）
+    nav: 水獺們的碎碎念
+    img: map/kawauso1.gif
+    size: [72, 72]
+    at: [211, 243]
+    art: [26, 23, 45, 49]
+    link: kawauso/
+    hide_in: sign-bar sign-leg
+    move:
+      type: loop
+      speed: 12
+      dir: 1
+      path: [[245, 291.5], [245, 235.5], [348.5, 235.5], [348.5, 291.5]]
+
+  - id: otter-2
+    name: 遊客記者（水獺）
+    img: map/kawauso2.gif
+    size: [72, 72]
+    at: [312, 164]
+    art: [27, 23, 46, 49]
+    link: kawauso/
+    hide_in: sign-bar sign-leg
+    move:
+      type: loop
+      speed: 12
+      dir: 1
+      path: [[348.5, 235.5], [348.5, 122], [387, 122], [387, 195.5], [410, 195.5], [410, 235.5]]
+
+  # ---- 圖騰柱：保育計畫的入口 ----
+  - id: totem
+    name: 保育計畫
+    nav: 圖騰裡的計畫書
+    img: map/totempole.gif
+    size: [72, 72]
+    at: [165, 116]
+    art: [11, 5, 61, 65]
+    link: totempole/
+
+  # ---- 家燕（我）：白天停在招牌旁，夜晚繞著帥熊的草雕飛 ----
+  - id: swallow-day
+    name: 家燕（關於我）
+    nav: 小小家燕的守候
+    img: map/tsubame.png
+    size: [35, 35]
+    at: [360, 236]
+    art: [13, 13, 24, 23]
+    link: tsubame/
+    show: day
+
+  - id: swallow-night
+    name: 家燕（關於我）
+    img: map/tsubamefly.png
+    size: [45, 45]
+    at: [110, 183]
+    art: [11, 15, 33, 30]
+    link: tsubame/
+    show: night
+    move:
+      type: orbit
+      center: [108, 240]   # 橢圓中心（大約在草雕的身體）
+      rx: 44               # 橢圓左右半徑
+      ry: 34               # 橢圓上半圈的高度
+      ry_down: 14          # 下半圈的高度（比較小＝從熊的肚子前面飛過）
+      period: 10           # 繞一圈幾秒
+      mirror: true         # 往右飛時左右翻轉（原圖朝左）
+      behind: kuma-night   # 飛到上半圈時被這個角色擋住，下半圈飛在前面
+
+  # ---- 貓頭鷹：只在夜晚出現，通往隱藏頁面 ----
+  # 注意：最新的夜晚合成圖裡沒有貓頭鷹，這個位置是上一版夜晚圖的位置
+  - id: owl
+    name: 貓頭鷹
+    img: map/mimizuku.gif
+    size: [72, 72]
+    at: [373, 131]
+    art: [27, 22, 44, 50]
+    link: mimizuku/
+    show: night
+
+  # ---- 指南針：導覽介紹頁 ----
+  - id: compass
+    name: 園區導覽
+    nav: 指針的引路導覽
+    img: map/konpasu.gif
+    size: [72, 72]
+    at: [21, 266]
+    art: [19, 18, 54, 53]
+    link: konpasu/
+
+  # ---- 獸醫：陸龜（會走動）；大鯢目前還沒有自己的頁面（之後想開頁面，填上 link 就好）----
+  - id: tortoise
+    name: 獸醫（陸龜）
+    nav: 藥師象龜的獨語
+    img: map/kame.gif
+    size: [72, 72]
+    at: [229, 73]
+    art: [13, 18, 59, 55]
+    link: kame/
+    move:
+      type: pingpong
+      speed: 5
+      pause: 2
+      path: [[265, 99.5], [265, 129.5]]
+
+  - id: salamander
+    name: 大鯢
+    img: map/oosansyouuo.gif
+    size: [72, 72]
+    at: [268, 139]
+    art: [15, 10, 54, 62]
+    link: ""
+    hide_in: bridge
+    move:
+      type: pingpong
+      speed: 10
+      pause: 0.6
+      face: rotate
+      path: [[310.5, 58], [310.5, 196.5], [195, 196.5], [195, 297]]
+
+  # ---- 荒島（日夜都有，連到空白頁面）----
+  - id: island
+    name: 荒島
+    img: map/arajima.png
+    size: [72, 72]
+    at: [32, 2]
+    art: [10, 11, 60, 60]
+    link: arajima/

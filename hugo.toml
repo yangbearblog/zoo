@@ -1,0 +1,20 @@
+timeZone = "Asia/Taipei"
+# YangBearZoo 設定檔
+# 上線到 GitHub Pages 的子路徑時，baseURL 最後面的 /zoo/ 一定要有
+baseURL = "https://yangbearblog.github.io/zoo/"
+title = "YangBearZoo"
+locale = "zh-TW"
+
+# 這個站暫時不需要標籤頁
+disableKinds = ["taxonomy", "term"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "在動物園上班的一群動物，分享他們的日常、技術與保育計畫。"
+
+[[cascade]]
+  type = "blog"
+  [cascade.target]
+    path = "{/zatoukujira,/zatoukujira/**,/kame,/kame/**,/kuma,/kuma/**,/totempole,/totempole/**,/kawauso,/kawauso/**}"

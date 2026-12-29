@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ partial "blog-view.html" (dict "sect" . "cur" (index .Pages.ByDate.Reverse 0)) }}
+{{ end }}
