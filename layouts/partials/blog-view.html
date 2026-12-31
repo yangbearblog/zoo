@@ -20,7 +20,7 @@
     </nav>
     <article class="blog-main">
       {{ with $cur }}
-        <h2>{{ .Title }}</h2>
+        <h2 class="post-title">{{ .Title }}</h2>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
         {{ .Content }}
       {{ else }}
