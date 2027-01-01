@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="page">
   <h1>{{ .Title }}</h1>
-  {{ if and .Date (not .Date.IsZero) (not .Params.hidden) (ne .Section "") }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+  {{ if and .Date (not .Date.IsZero) (not .Params.hidden) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
   {{ .Content }}
 </article>
 {{ end }}
